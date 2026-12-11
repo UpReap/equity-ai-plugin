@@ -27,6 +27,18 @@ figures came from where when it matters.
   change your mind. The decision is theirs; never promise returns or certainty.
 - **Money format.** NPR with Nepali grouping for NEPSE holdings (Rs 12,48,350); other currencies in
   their own code. Percentages to one decimal.
+- **After a bonus or right issue.** On the first session after a book close with bonus or right shares,
+  the price falls by the adjustment. That isn't a dip. Before judging any level (buy zone, stop, sell
+  zone, price cap, support), rebase it with `bonus_right_adjustment`, unless the app has already applied
+  it (the watchlist's and targets' `adjustedFor`). Never report a zone hit, stop hit or bargain that is
+  only the adjustment. Supports shortly after a bonus are less reliable, so check them again after a few
+  sessions.
+- **Start from what they did.** Before suggesting a buy or sell, read `get_recent_trades` (or
+  `recentTrades` in `orientation`): each trade names the open actions it carried out, and
+  `get_open_actions` marks those `looksDone`. Say what a trade did against the plan (shares and price
+  against its size and limit) and plan from the new position: the rest of the plan, a stop and
+  targets for the new shares. Never offer again a buy or sell they already made, and for a stock they
+  hold, start from their shares and average cost, not a first buy.
 
 ## Standard workflows
 
@@ -37,9 +49,11 @@ and action items are in `references/report-formats.md`; read it before the first
 1. `list_portfolios`, then `get_portfolio_dashboard` for each (or the combined view).
 2. `get_nepse_index_history` and `get_sector_index_history` for today's moves.
 3. `search_stock_news` for held symbols (last 1–2 days); `get_price_targets` for stops and targets.
-4. `get_open_actions` so you don't repeat open items.
-5. Write: what moved and why, holdings vs NEPSE and their sectors, news that matters, targets or
-   stops close or hit, and 0–3 actions. Publish as `daily` with `score` and `score_label`.
+4. `get_open_actions` so you don't repeat open items, and `get_recent_trades` for what the user
+   bought or sold since the last report.
+5. Write: what they traded against the plan, what moved and why, holdings vs NEPSE and their
+   sectors, news that matters, targets or stops close or hit, and 0–3 actions. Publish as `daily`
+   with `score` and `score_label`.
 
 ### Weekly or monthly review
 1. `get_portfolio_dashboard` over the period; `get_net_worth_changes` and `get_cash_flow` for monthly.
